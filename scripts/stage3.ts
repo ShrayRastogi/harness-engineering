@@ -1,7 +1,7 @@
-import { spawn, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { C, parseCliFlags, printBox } from "./lib/copilot-runner.ts";
+import { C, parseCliFlags, printBox, spawnCopilot } from "./lib/copilot-runner.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
 
@@ -30,7 +30,8 @@ function countTraceEntries(): number {
 }
 
 async function runCopilotInHarness(model: string): Promise<number> {
-  const modelLabel = model || "fusion";
+  const useModel = model && model !== "default" ? model : "";
+  const modelLabel = useModel || "copilot-cli-default";
   const args = [
     "--trust-folder",
     "--allow-all-tools",
@@ -38,8 +39,7 @@ async function runCopilotInHarness(model: string): Promise<number> {
     "--stream",
     "on",
     "--disable-builtin-mcps",
-    "--model",
-    modelLabel,
+    ...(useModel ? ["--model", useModel] : []),
     "-p",
     STAGE3_PROMPT,
   ];
@@ -76,11 +76,7 @@ async function runCopilotInHarness(model: string): Promise<number> {
   }, 200);
 
   return new Promise((resolvePromise) => {
-    const child = spawn("copilot", args, {
-      cwd: ROOT,
-      shell: false,
-      stdio: ["ignore", "pipe", "pipe"],
-    });
+    const child = spawnCopilot(args, { cwd: ROOT });
 
     child.stdout.on("data", (chunk: Buffer) => {
       if (!streaming) {

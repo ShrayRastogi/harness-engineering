@@ -1,7 +1,7 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { evaluateBatch, loadGroundTruth, type BatchEvalSummary } from "../validate-tc.ts";
 
 export interface StageRunRecord {
@@ -108,13 +108,62 @@ export function parseCliFlags(argv: string[] = process.argv.slice(2)) {
     if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 10) runs = parsed;
   }
 
-  let model = process.env.DEMO_MODEL ?? "fusion";
+  let model = process.env.DEMO_MODEL ?? "default";
   const modelIdx = argv.indexOf("--model");
   if (modelIdx !== -1 && argv[modelIdx + 1]) {
     model = argv[modelIdx + 1];
   }
 
   return { cached, record, verbose, runs, model };
+}
+
+let cachedCopilotCmd: { cmd: string; prefixArgs: string[] } | null = null;
+
+function resolveCopilotCmd(): { cmd: string; prefixArgs: string[] } {
+  if (cachedCopilotCmd) return cachedCopilotCmd;
+  if (process.platform === "win32") {
+    const where = spawnSync("where.exe", ["copilot"], { encoding: "utf8" });
+    const paths = (where.stdout ?? "")
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    const exe = paths.find((p) => p.toLowerCase().endsWith(".exe"));
+    if (exe) {
+      cachedCopilotCmd = { cmd: exe, prefixArgs: [] };
+      return cachedCopilotCmd;
+    }
+
+    const cmdShim = paths.find((p) => p.toLowerCase().endsWith(".cmd"));
+    if (cmdShim && existsSync(cmdShim)) {
+      const content = readFileSync(cmdShim, "utf8");
+      const m = content.match(/"%dp0%\\([^"]+\.(?:js|mjs|cjs))"/i);
+      if (m?.[1]) {
+        const jsEntry = resolve(dirname(cmdShim), m[1]);
+        if (existsSync(jsEntry)) {
+          cachedCopilotCmd = { cmd: process.execPath, prefixArgs: [jsEntry] };
+          return cachedCopilotCmd;
+        }
+      }
+      cachedCopilotCmd = { cmd: cmdShim, prefixArgs: [] };
+      return cachedCopilotCmd;
+    }
+  }
+  cachedCopilotCmd = { cmd: "copilot", prefixArgs: [] };
+  return cachedCopilotCmd;
+}
+
+export function spawnCopilot(
+  args: string[],
+  opts: { cwd?: string; env?: NodeJS.ProcessEnv } = {}
+) {
+  const { cmd, prefixArgs } = resolveCopilotCmd();
+  return spawn(cmd, [...prefixArgs, ...args], {
+    cwd: opts.cwd ?? tmpdir(),
+    shell: false,
+    env: opts.env ?? process.env,
+    stdio: ["ignore", "pipe", "pipe"],
+  });
 }
 
 export function runCopilotOnce(
@@ -130,12 +179,13 @@ export function runCopilotOnce(
     onChunk?: (chunk: string) => void;
   } = {}
 ): Promise<{ stdout: string; stderr: string; exitCode: number; durationMs: number }> {
+  const useModel = options.model && options.model !== "default" ? options.model : "";
   const args = [
     "--silent",
     ...(options.stream ? ["--stream", "on"] : []),
     "--no-custom-instructions",
     "--disable-builtin-mcps",
-    ...(options.model ? ["--model", options.model] : []),
+    ...(useModel ? ["--model", useModel] : []),
     ...(options.extraArgs ?? []),
     "-p",
     prompt,
@@ -144,11 +194,9 @@ export function runCopilotOnce(
   const t0 = Date.now();
 
   return new Promise((resolvePromise) => {
-    const child = spawn("copilot", args, {
+    const child = spawnCopilot(args, {
       cwd: options.cwd ?? tmpdir(),
-      shell: false,
       env: options.env ?? process.env,
-      stdio: ["ignore", "pipe", "pipe"],
     });
 
     options.onSpawn?.(child.pid);
