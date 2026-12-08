@@ -3,7 +3,7 @@
   "stageTitle": "STAGE 1: + Strict Schema & Executable TC JSON Contract (Guides + Schema)",
   "mode": "live",
   "capturedAt": "2026-12-07T17:53:11.229Z",
-  "model": "claude-haiku-4.5",
+  "model": "fusion",
   "runsRequested": 3,
   "durationMs": 29929,
   "outputs": [

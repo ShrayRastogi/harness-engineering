@@ -3,7 +3,7 @@
   "stageTitle": "STAGE 2: + Grounded Spec/Policy + Hard Guardrail (preToolUse)",
   "mode": "live",
   "capturedAt": "2026-12-07T17:53:53.655Z",
-  "model": "claude-haiku-4.5",
+  "model": "fusion",
   "runsRequested": 3,
   "durationMs": 30703,
   "outputs": [

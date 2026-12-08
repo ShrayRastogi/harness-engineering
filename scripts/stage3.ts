@@ -30,7 +30,7 @@ function countTraceEntries(): number {
 }
 
 async function runCopilotInHarness(model: string): Promise<number> {
-  const modelLabel = model || "claude-haiku-4.5";
+  const modelLabel = model || "fusion";
   const args = [
     "--trust-folder",
     "--allow-all-tools",

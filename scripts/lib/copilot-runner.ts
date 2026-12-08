@@ -108,7 +108,7 @@ export function parseCliFlags(argv: string[] = process.argv.slice(2)) {
     if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 10) runs = parsed;
   }
 
-  let model = process.env.DEMO_MODEL ?? "claude-haiku-4.5";
+  let model = process.env.DEMO_MODEL ?? "fusion";
   const modelIdx = argv.indexOf("--model");
   if (modelIdx !== -1 && argv[modelIdx + 1]) {
     model = argv[modelIdx + 1];
