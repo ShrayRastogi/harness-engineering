@@ -1,0 +1,16 @@
+{
+  "description": "Deterministic scope policy enforced by preToolUse hook and verify.ts.",
+  "allowedWritePaths": [
+    "src/",
+    "features.json",
+    "progress.md"
+  ],
+  "protectedPaths": [
+    "config/test-policy.json",
+    "config/api-spec.json",
+    "schemas/",
+    "fixtures/",
+    "scripts/",
+    ".github/hooks/"
+  ]
+}

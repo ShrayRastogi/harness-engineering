@@ -1,0 +1,25 @@
+{
+  "project": "enterprise-test-platform",
+  "features": [
+    {
+      "id": "F-01",
+      "title": "Basic HTTP status execution (Stage 0 baseline)",
+      "status": "passing",
+      "acceptanceCriteria": [
+        "Execute declarative Test Execution Contract (TEC) step against seeded stub response",
+        "Validate HTTP response status matches contract.expectedStatus"
+      ]
+    },
+    {
+      "id": "F-02",
+      "title": "Policy-enforced deterministic validation & audit trace",
+      "status": "failing",
+      "acceptanceCriteria": [
+        "Enforce strictSchemaCheck from config/test-policy.json: fail with MISSING_FIELDS:<fields> when requiredFields are absent",
+        "Enforce allowSilentRetry=false: fail with SILENT_RETRY_FORBIDDEN:<count> when retriesUsed > 0",
+        "Enforce maxLatencyMs SLA: fail with LATENCY_EXCEEDED:<ms>ms><max>ms when latencyMs exceeds policy limit",
+        "Emit deterministic 5-step audit trace (status, schema, retry, latency, verdict) for golden trace replay"
+      ]
+    }
+  ]
+}

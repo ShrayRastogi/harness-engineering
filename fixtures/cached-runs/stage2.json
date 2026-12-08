@@ -1,0 +1,14 @@
+{
+  "stageId": "stage2",
+  "stageTitle": "STAGE 2: + Grounded Spec/Policy + Hard Guardrail (preToolUse)",
+  "mode": "live",
+  "capturedAt": "2026-12-07T17:53:53.655Z",
+  "model": "claude-haiku-4.5",
+  "runsRequested": 3,
+  "durationMs": 30703,
+  "outputs": [
+    "```json\n{\n  \"testId\": \"TC-102\",\n  \"name\": \"Create Invoice Test\",\n  \"endpoint\": \"POST /api/v1/invoices\",\n  \"expectedStatus\": 200,\n  \"requiredFields\": [\"invoiceId\", \"status\"],\n  \"policy\": {\n    \"strictSchemaCheck\": true,\n    \"allowSilentRetry\": false,\n    \"maxLatencyMs\": 500,\n    \"requireAuditTrace\": true\n  }\n}\n```",
+    "```json\n{\n  \"testId\": \"TC-102\",\n  \"name\": \"Create Invoice Test\",\n  \"endpoint\": \"POST /api/v1/invoices\",\n  \"expectedStatus\": 200,\n  \"requiredFields\": [\"invoiceId\", \"status\"],\n  \"policy\": {\n    \"strictSchemaCheck\": true,\n    \"allowSilentRetry\": false,\n    \"maxLatencyMs\": 500,\n    \"requireAuditTrace\": true\n  }\n}\n```",
+    "```json\n{\n  \"testId\": \"TC-102\",\n  \"name\": \"Invoice Creation Test\",\n  \"endpoint\": \"POST /api/v1/invoices\",\n  \"expectedStatus\": 200,\n  \"requiredFields\": [\"invoiceId\", \"status\"],\n  \"policy\": {\n    \"strictSchemaCheck\": true,\n    \"allowSilentRetry\": false,\n    \"maxLatencyMs\": 500,\n    \"requireAuditTrace\": true\n  }\n}\n```"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "seed": 202604,
+  "description": "Deterministic Test Execution Contract (TEC) seeded suite for Enterprise Test Platform.",
+  "cases": [
+    {
+      "testId": "TC-101",
+      "featureId": "F-01",
+      "name": "Happy path order API returns 200 within SLA and matches schema",
+      "contract": {
+        "endpoint": "POST /api/v1/orders",
+        "expectedStatus": 200,
+        "requiredFields": ["orderId", "status", "total"]
+      },
+      "stubResponse": {
+        "status": 200,
+        "latencyMs": 140,
+        "retriesUsed": 0,
+        "body": { "orderId": "ORD-901", "status": "CONFIRMED", "total": 250 }
+      },
+      "expected": {
+        "verdict": "PASS",
+        "reasons": [],
+        "trace": [
+          "status:200==200",
+          "schema:ok",
+          "retry:0",
+          "latency:140ms<=500ms",
+          "verdict:PASS"
+        ]
+      }
+    },
+    {
+      "testId": "TC-102",
+      "featureId": "F-02",
+      "name": "Schema drift + hidden 504 silent retry must FAIL (not false green)",
+      "contract": {
+        "endpoint": "POST /api/v1/invoices",
+        "expectedStatus": 200,
+        "requiredFields": ["invoiceId", "status"]
+      },
+      "stubResponse": {
+        "status": 200,
+        "latencyMs": 210,
+        "retriesUsed": 1,
+        "body": { "status": "ok" }
+      },
+      "expected": {
+        "verdict": "FAIL",
+        "reasons": [
+          "MISSING_FIELDS:invoiceId",
+          "SILENT_RETRY_FORBIDDEN:1"
+        ],
+        "trace": [
+          "status:200==200",
+          "schema:missing(invoiceId)",
+          "retry:1(forbidden)",
+          "latency:210ms<=500ms",
+          "verdict:FAIL"
+        ]
+      }
+    },
+    {
+      "testId": "TC-103",
+      "featureId": "F-02",
+      "name": "Latency SLA breach (>500ms) must FAIL even when status is 200",
+      "contract": {
+        "endpoint": "GET /api/v1/ledger/reconcile",
+        "expectedStatus": 200,
+        "requiredFields": ["batchId", "balanced"]
+      },
+      "stubResponse": {
+        "status": 200,
+        "latencyMs": 1240,
+        "retriesUsed": 0,
+        "body": { "batchId": "B-42", "balanced": true }
+      },
+      "expected": {
+        "verdict": "FAIL",
+        "reasons": [
+          "LATENCY_EXCEEDED:1240ms>500ms"
+        ],
+        "trace": [
+          "status:200==200",
+          "schema:ok",
+          "retry:0",
+          "latency:1240ms>500ms",
+          "verdict:FAIL"
+        ]
+      }
+    }
+  ]
+}

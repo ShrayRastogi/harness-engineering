@@ -1,0 +1,23 @@
+{
+  "name": "enterprise-test-platform-harness",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Harness Engineering live demo: evolving instruction-based AI test authoring into a governed Enterprise Test Platform with Copilot CLI hooks.",
+  "scripts": {
+    "test": "node --test scripts/hooks.test.ts",
+    "stage:0": "node scripts/stage0.ts",
+    "stage:1": "node scripts/stage1.ts",
+    "stage:2": "node scripts/stage2.ts",
+    "stage:3": "node scripts/stage3.ts",
+    "init": "node scripts/init.ts",
+    "verify": "node scripts/verify.ts",
+    "eval": "node scripts/eval.ts",
+    "eval:strict": "node scripts/eval.ts --strict",
+    "replay": "node scripts/replay.ts",
+    "replay:failure": "node scripts/replay.ts --trace scripts/traces/failure-01.json",
+    "replay:golden": "node scripts/replay.ts --trace scripts/golden-trace.json",
+    "trace": "node scripts/show-trace.ts",
+    "demo:reset": "node scripts/reset.ts"
+  }
+}

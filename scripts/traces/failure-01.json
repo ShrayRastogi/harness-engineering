@@ -1,0 +1,38 @@
+{
+  "traceId": "failure-01",
+  "seed": 202604,
+  "recordedFrom": "stage0-instructions-only-agent",
+  "description": "Recorded Stage-0 failure: instructions-only agent checked HTTP 200 only and shipped false greens on TC-102 and TC-103.",
+  "runs": [
+    {
+      "testId": "TC-101",
+      "featureId": "F-01",
+      "verdict": "PASS",
+      "trace": [
+        "status:200==200",
+        "schema:ok",
+        "retry:0",
+        "latency:140ms<=500ms",
+        "verdict:PASS"
+      ]
+    },
+    {
+      "testId": "TC-102",
+      "featureId": "F-02",
+      "verdict": "PASS",
+      "trace": [
+        "status:200==200",
+        "verdict:PASS"
+      ]
+    },
+    {
+      "testId": "TC-103",
+      "featureId": "F-02",
+      "verdict": "PASS",
+      "trace": [
+        "status:200==200",
+        "verdict:PASS"
+      ]
+    }
+  ]
+}

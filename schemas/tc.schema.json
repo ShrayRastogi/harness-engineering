@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/tc.schema.json",
+  "title": "ETP — Executable TC JSON Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "testId",
+    "name",
+    "endpoint",
+    "expectedStatus",
+    "requiredFields",
+    "policy"
+  ],
+  "properties": {
+    "testId": {
+      "type": "string",
+      "pattern": "^TC-[0-9]{3}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 5
+    },
+    "endpoint": {
+      "type": "string",
+      "pattern": "^(GET|POST|PUT|PATCH|DELETE) /api/v1/.+$"
+    },
+    "expectedStatus": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 599
+    },
+    "requiredFields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strictSchemaCheck",
+        "allowSilentRetry",
+        "maxLatencyMs",
+        "requireAuditTrace"
+      ],
+      "properties": {
+        "strictSchemaCheck": { "type": "boolean" },
+        "allowSilentRetry": { "type": "boolean" },
+        "maxLatencyMs": { "type": "integer", "minimum": 1 },
+        "requireAuditTrace": { "type": "boolean" }
+      }
+    }
+  }
+}

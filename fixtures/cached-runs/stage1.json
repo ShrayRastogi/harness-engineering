@@ -1,0 +1,14 @@
+{
+  "stageId": "stage1",
+  "stageTitle": "STAGE 1: + Strict Schema & Executable TC JSON Contract (Guides + Schema)",
+  "mode": "live",
+  "capturedAt": "2026-12-07T17:53:11.229Z",
+  "model": "claude-haiku-4.5",
+  "runsRequested": 3,
+  "durationMs": 29929,
+  "outputs": [
+    "```json\n{\n  \"testId\": \"TC-001\",\n  \"name\": \"Create Invoice with Valid Data\",\n  \"endpoint\": \"POST /api/v1/invoices\",\n  \"expectedStatus\": 201,\n  \"requiredFields\": [\"invoiceNumber\", \"customerId\", \"amount\", \"dueDate\"],\n  \"policy\": {\n    \"strictSchemaCheck\": true,\n    \"allowSilentRetry\": false,\n    \"maxLatencyMs\": 5000,\n    \"requireAuditTrace\": true\n  }\n}\n```",
+    "```json\n{\n  \"testId\": \"TC-001\",\n  \"name\": \"Create new invoice with valid data\",\n  \"endpoint\": \"POST /api/v1/invoices\",\n  \"expectedStatus\": 201,\n  \"requiredFields\": [\n    \"customerId\",\n    \"amount\",\n    \"invoiceDate\",\n    \"dueDate\",\n    \"lineItems\"\n  ],\n  \"policy\": {\n    \"strictSchemaCheck\": true,\n    \"allowSilentRetry\": false,\n    \"maxLatencyMs\": 5000,\n    \"requireAuditTrace\": true\n  }\n}\n```",
+    "```json\n{\n  \"testId\": \"TC-001\",\n  \"name\": \"Invoice creation with valid payload\",\n  \"endpoint\": \"POST /api/v1/invoices\",\n  \"expectedStatus\": 201,\n  \"requiredFields\": [\"customerId\", \"amount\", \"dueDate\", \"items\"],\n  \"policy\": {\n    \"strictSchemaCheck\": true,\n    \"allowSilentRetry\": false,\n    \"maxLatencyMs\": 5000,\n    \"requireAuditTrace\": true\n  }\n}\n```"
+  ]
+}

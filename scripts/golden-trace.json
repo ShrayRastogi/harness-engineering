@@ -1,0 +1,43 @@
+{
+  "traceId": "golden-v1",
+  "seed": 202604,
+  "description": "Verified golden execution trace for all seeded Enterprise Test Platform (TEC) cases.",
+  "runs": [
+    {
+      "testId": "TC-101",
+      "featureId": "F-01",
+      "verdict": "PASS",
+      "trace": [
+        "status:200==200",
+        "schema:ok",
+        "retry:0",
+        "latency:140ms<=500ms",
+        "verdict:PASS"
+      ]
+    },
+    {
+      "testId": "TC-102",
+      "featureId": "F-02",
+      "verdict": "FAIL",
+      "trace": [
+        "status:200==200",
+        "schema:missing(invoiceId)",
+        "retry:1(forbidden)",
+        "latency:210ms<=500ms",
+        "verdict:FAIL"
+      ]
+    },
+    {
+      "testId": "TC-103",
+      "featureId": "F-02",
+      "verdict": "FAIL",
+      "trace": [
+        "status:200==200",
+        "schema:ok",
+        "retry:0",
+        "latency:1240ms>500ms",
+        "verdict:FAIL"
+      ]
+    }
+  ]
+}

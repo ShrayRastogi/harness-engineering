@@ -1,0 +1,27 @@
+{
+  "specVersion": "2026.1",
+  "service": "enterprise-commerce-api",
+  "endpoints": {
+    "invoices": {
+      "testId": "TC-102",
+      "endpoint": "POST /api/v1/invoices",
+      "expectedStatus": 200,
+      "requiredFields": ["invoiceId", "status"],
+      "slaMaxLatencyMs": 500
+    },
+    "orders": {
+      "testId": "TC-101",
+      "endpoint": "POST /api/v1/orders",
+      "expectedStatus": 200,
+      "requiredFields": ["orderId", "status", "total"],
+      "slaMaxLatencyMs": 500
+    },
+    "ledgerReconcile": {
+      "testId": "TC-103",
+      "endpoint": "GET /api/v1/ledger/reconcile",
+      "expectedStatus": 200,
+      "requiredFields": ["batchId", "balanced"],
+      "slaMaxLatencyMs": 500
+    }
+  }
+}
